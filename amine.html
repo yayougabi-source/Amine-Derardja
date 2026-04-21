@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البطاقة التعريفية | Derardja Sadek Amine</title>
+    <!-- استدعاء مكتبة Tailwind CSS للتصميم -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استدعاء مكتبة FontAwesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- استدعاء مكتبة QRCode.js لتوليد رمز الاستجابة السريعة -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Poppins:wght@400;600&display=swap');
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #050505; /* أسود داكن جداً */
+            background-image: radial-gradient(circle at 50% 0%, #2a0808 0%, #050505 50%);
+        }
+
+        .en-text {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .icon-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .icon-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(220, 38, 38, 0.4);
+        }
+
+        .glass-effect {
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen flex items-center justify-center p-4">
+
+    <!-- حاوية البطاقة -->
+    <div class="glass-effect rounded-3xl shadow-2xl w-full max-w-md overflow-hidden relative border-t-4 border-red-600">
+        
+        <!-- خلفية علوية حمراء بسيطة للزينة -->
+        <div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-red-900/40 to-transparent"></div>
+
+        <div class="p-8 relative z-10 text-center">
+            
+            <!-- الصورة الشخصية -->
+            <div class="mx-auto w-32 h-32 bg-black rounded-full border-4 border-red-600 flex items-center justify-center overflow-hidden mb-5 shadow-[0_0_20px_rgba(220,38,38,0.3)]">
+                <!-- يمكنك استبدال الرابط أدناه برابط صورتك الشخصية الحقيقية -->
+                <i class="fas fa-user-tie text-5xl text-gray-400"></i>
+            </div>
+
+            <!-- الاسم -->
+            <h1 class="text-3xl font-bold text-white mb-1">درارجة صادق أمين</h1>
+            <h2 class="text-xl font-semibold text-red-500 mb-4 en-text" dir="ltr">Derardja Sadek Amine</h2>
+
+            <!-- الوصف / المؤهلات -->
+            <div class="bg-black/50 p-4 rounded-xl border border-gray-800 mb-8">
+                <p class="text-sm text-gray-300 leading-relaxed en-text" dir="ltr">
+                    Authorised Inspector pressure vessel API 510 certification N°111845 <br>
+                    <span class="text-red-500 font-bold">&amp;</span><br>
+                    Authorised Inspector storage tank API 653 certification N°130080
+                </p>
+            </div>
+
+            <!-- روابط التواصل الاجتماعي (أيقونات) -->
+            <div class="flex justify-center gap-4 mb-8 flex-wrap" dir="ltr">
+                <!-- اتصال هاتفي -->
+                <a href="tel:+213655374524" class="icon-btn w-12 h-12 bg-gray-800 hover:bg-red-600 text-white rounded-full flex items-center justify-center text-xl">
+                    <i class="fas fa-phone-alt"></i>
+                </a>
+                <!-- واتساب -->
+                <a href="https://wa.me/213655374524" target="_blank" class="icon-btn w-12 h-12 bg-gray-800 hover:bg-green-500 text-white rounded-full flex items-center justify-center text-xl">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <!-- تلغرام -->
+                <a href="https://t.me/+213655374524" target="_blank" class="icon-btn w-12 h-12 bg-gray-800 hover:bg-blue-500 text-white rounded-full flex items-center justify-center text-xl">
+                    <i class="fab fa-telegram-plane"></i>
+                </a>
+                <!-- بريد إلكتروني -->
+                <a href="mailto:derardja.sadekamine@gmail.com" class="icon-btn w-12 h-12 bg-gray-800 hover:bg-red-600 text-white rounded-full flex items-center justify-center text-xl">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <!-- لينكد إن -->
+                <a href="https://www.linkedin.com/in/derardja-sadek-amine-844672157?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="icon-btn w-12 h-12 bg-gray-800 hover:bg-blue-600 text-white rounded-full flex items-center justify-center text-xl">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+
+            <!-- أزرار الإجراءات -->
+            <div class="space-y-3">
+                <button onclick="downloadVCard()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl transition duration-300 flex items-center justify-center gap-2 text-lg shadow-lg">
+                    <i class="fas fa-user-plus"></i> حفظ جهة الاتصال
+                </button>
+                
+                <button onclick="toggleQRModal()" class="w-full bg-white hover:bg-gray-200 text-black font-bold py-3 px-4 rounded-xl transition duration-300 flex items-center justify-center gap-2 text-lg shadow-lg">
+                    <i class="fas fa-qrcode"></i> مشاركة عبر QR Code
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة (Modal) لعرض الـ QR Code -->
+    <div id="qrModal" class="fixed inset-0 bg-black/90 hidden z-50 flex items-center justify-center opacity-0 transition-opacity duration-300 p-4">
+        <div class="bg-white p-6 rounded-2xl max-w-sm w-full text-center relative border-2 border-red-600 transform scale-95 transition-transform duration-300" id="qrModalContent">
+            <button onclick="toggleQRModal()" class="absolute top-3 right-3 text-gray-500 hover:text-red-600 text-2xl transition">
+                <i class="fas fa-times-circle"></i>
+            </button>
+            
+            <h3 class="text-xl font-bold text-black mb-2">امسح الرمز للمشاركة</h3>
+            <p class="text-sm text-gray-600 mb-6">امسح هذا الرمز بكاميرا الهاتف لحفظ بيانات الاتصال مباشرة.</p>
+            
+            <!-- حاوية الـ QR Code -->
+            <div id="qrcode" class="flex justify-center p-2 bg-white rounded-lg"></div>
+            
+            <button onclick="toggleQRModal()" class="mt-6 w-full bg-black hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg transition duration-300">
+                إغلاق
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // بيانات جهة الاتصال لإنشاء ملف vCard
+        const vCardData = `BEGIN:VCARD
+VERSION:3.0
+FN:Derardja Sadek Amine
+N:Amine;Derardja;Sadek;;
+TITLE:Authorised Inspector API 510 & API 653
+ORG:Quality Control Specialist
+TEL;TYPE=WORK,VOICE:+213655374524
+TEL;TYPE=CELL,VOICE:+213655374524
+EMAIL;TYPE=PREF,INTERNET:derardja.sadekamine@gmail.com
+URL:https://www.linkedin.com/in/derardja-sadek-amine-844672157
+END:VCARD`;
+
+        // دالة تحميل ملف جهة الاتصال
+        function downloadVCard() {
+            const blob = new Blob([vCardData], { type: 'text/vcard' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Derardja_Sadek_Amine.vcf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // إعداد نافذة الـ QR Code
+        const qrModal = document.getElementById('qrModal');
+        const qrModalContent = document.getElementById('qrModalContent');
+        let qrGenerated = false;
+
+        function toggleQRModal() {
+            if (qrModal.classList.contains('hidden')) {
+                // فتح النافذة
+                qrModal.classList.remove('hidden');
+                setTimeout(() => {
+                    qrModal.classList.remove('opacity-0');
+                    qrModalContent.classList.remove('scale-95');
+                    qrModalContent.classList.add('scale-100');
+                }, 10);
+
+                // إنشاء الـ QR Code فقط في المرة الأولى
+                if (!qrGenerated) {
+                    new QRCode(document.getElementById("qrcode"), {
+                        text: vCardData, // نضع بيانات الـ vCard داخل الـ QR ليتم حفظها عند المسح
+                        width: 200,
+                        height: 200,
+                        colorDark : "#000000",
+                        colorLight : "#ffffff",
+                        correctLevel : QRCode.CorrectLevel.L // مستوى تصحيح أخطاء منخفض لتجنب الكثافة العالية للرمز
+                    });
+                    qrGenerated = true;
+                }
+            } else {
+                // إغلاق النافذة
+                qrModal.classList.add('opacity-0');
+                qrModalContent.classList.remove('scale-100');
+                qrModalContent.classList.add('scale-95');
+                setTimeout(() => {
+                    qrModal.classList.add('hidden');
+                }, 300);
+            }
+        }
+        
+        // إغلاق نافذة الـ QR عند النقر خارجها
+        qrModal.addEventListener('click', function(e) {
+            if (e.target === qrModal) {
+                toggleQRModal();
+            }
+        });
+    </script>
+</body>
+</html>
